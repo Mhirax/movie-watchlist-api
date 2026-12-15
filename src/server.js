@@ -1,4 +1,5 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 import { config } from "dotenv";
 import { connectDB, disconnectDB } from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
@@ -16,6 +17,9 @@ const app = express();
 // Body parsing middlwares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Cookie parsing: fills req.cookies so authMiddleware can read the "jwt" cookie
+app.use(cookieParser());
 
 // API Routes
 app.use("/movies", movieRoutes);
