@@ -3,15 +3,10 @@ export const validateRequest = (schema) => {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
-      const formatted = result.error.format();
+      // Every failed check, including object-level ones from .refine()
+      const messages = result.error.issues.map((issue) => issue.message);
 
-      const flatErrors = Object.values(formatted)
-        .flat()
-        .filter(Boolean)
-        .map((err) => err._errors)
-        .flat();
-
-      return res.status(400).json({ message: flatErrors.join(", ") });
+      return res.status(400).json({ message: messages.join(", ") });
     }
 
     // Replace the raw body with Zod's parsed output so controllers get the
